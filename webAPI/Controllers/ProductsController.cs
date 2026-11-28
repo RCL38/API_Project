@@ -1,4 +1,5 @@
-﻿using Entity;
+﻿using AutoMapper;
+using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
@@ -11,12 +12,14 @@ namespace webAPI.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly IProductsService productService;
-        public ProductsController(IProductsService productService)
+        private readonly IMapper _mapper;
+        public ProductsController(IProductsService productService, IMapper mapper)
         {
+            _mapper = mapper;
             this.productService = productService;
         }
         // GET: api/<ProductsController>
-        [HttpGet]
+       
         [HttpGet]
         public async Task<IActionResult> Get(int position, int skip, string? desc,
     decimal? minPrice, decimal? maxPrice, [FromQuery] int?[] categoryIds)
@@ -25,7 +28,7 @@ namespace webAPI.Controllers
             var (items, totalCount) = await productService.GetAllProducts(position, skip, desc,
                 minPrice, maxPrice, categoryIds);
 
-            return Ok(new { items, totalCount });
+            return Ok(new{ items, totalCount });
         }
 
         // GET api/<CategoriesController>/5

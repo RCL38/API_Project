@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Service;
 using Entity;
+using DTO;
+using AutoMapper;
 namespace webAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -8,16 +10,18 @@ namespace webAPI.Controllers
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryService _categoryService;
-
-        public CategoriesController(ICategoryService categoryService)
+        private readonly IMapper mapper;
+        public CategoriesController(ICategoryService categoryService, IMapper mapper)
         {
+            this.mapper = mapper;
             this._categoryService = categoryService;
         }
         // GET: api/<CategoriesController>
         [HttpGet]
-        public async Task<IEnumerable<Category>> Get()
+        public async Task<IEnumerable<CategoryDTO>> Get()
         {
-            return await _categoryService.GetAllCategories();
+            IEnumerable < Category > cats = await _categoryService.GetAllCategories();
+            return mapper.Map<IEnumerable<CategoryDTO>>(cats);
         }
 
         // GET api/<CategoriesController>/5
